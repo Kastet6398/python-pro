@@ -16,18 +16,6 @@ Including another URLconf
 """
 
 from django.contrib import admin
-from django.urls import path
-from ninja import NinjaAPI
-from api.views import router as api_router
+from django.urls import path, include
 
-api = NinjaAPI(
-    title="DB Example",
-    description="A simple django-ninja app, which uses PostgresSQL",
-    version="1.0.0",
-    docs_url="/docs/",
-)
-api.add_router("/", api_router)
-urlpatterns = [
-    path("admin/", admin.site.urls),
-    path("api/", api.urls),
-]
+urlpatterns = [path("admin/", admin.site.urls), path("blogs/", include("web.urls"))]

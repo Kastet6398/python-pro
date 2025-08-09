@@ -40,7 +40,7 @@ INSTALLED_APPS = [
     "ninja",
     "phonenumber_field",
     "django_countries",
-    "api",
+    "web",
     "accounts",
 ]
 

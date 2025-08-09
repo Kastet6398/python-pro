@@ -1,7 +1,7 @@
 from django.contrib import admin
 from django import forms
 from django.utils import timezone
-from api.models import Blog
+from web.models import Blog
 
 
 class BlogAdminForm(forms.ModelForm):
@@ -30,16 +30,16 @@ class BlogAdminForm(forms.ModelForm):
 @admin.register(Blog)
 class BlogAdmin(admin.ModelAdmin):
     form = BlogAdminForm
-    list_display = ("id", "title", "content")
-    list_filter = ("created_at",)
+    list_display = ("id", "title", "content", "is_published", "is_deleted", "author")
+    list_filter = ("created_at", "author", "is_published", "is_deleted")
     search_fields = ("title", "created_at")
-    ordering = ("title", "created_at")
-    list_editable = ("title",)
-    readonly_fields = ("created_at",)
+    ordering = ("title", "created_at", "author")
+    list_editable = ("title", "is_published", "is_deleted")
+    readonly_fields = ("created_at", "author")
     list_per_page = 5
 
     fieldsets = (
-        ("Content", {"fields": ("title", "content")}),
+        ("General", {"fields": ("title", "content", "author")}),
+        ("Availability", {"fields": ("is_published", "is_deleted")}),
         ("Timestamp", {"fields": ("created_at",)}),
     )
-

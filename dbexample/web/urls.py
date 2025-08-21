@@ -1,23 +1,9 @@
 from django.urls import path
-
-from web.views import (
-    SoftBlogDeleteView,
-    BlogDeleteView,
-    BlogListView,
-    BlogView,
-    PublishView,
-    BlogCreateView,
-)
+from web.views import ProtectedView
+from web.auth import ObtainJWT, RefreshJWT
 
 urlpatterns = [
-    path("", BlogListView.as_view(), name="home"),
-    path("create/", BlogCreateView.as_view(), name="blog-create"),
-    path("<int:pk>/", BlogView.as_view(), name="blog-detail"),
-    path("<int:pk>/delete/", BlogDeleteView.as_view(), name="blog-delete"),
-    path(
-        "<int:pk>/soft-delete/",
-        SoftBlogDeleteView.as_view(),
-        name="blog-soft-delete",
-    ),
-    path("<int:pk>/publish/", PublishView.as_view(), name="blog-publish"),
+    path("", ProtectedView.as_view(), name="restricted-view"),
+    path("obtain-token/", ObtainJWT.as_view(), name="obtain-token"),
+    path("refresh-token/", RefreshJWT.as_view(), name="refresh-token"),
 ]

@@ -98,23 +98,18 @@ class ObtainJWT(APIView):
 
 
 class RefreshJWT(APIView):
-
     def post(self, request):
-
         refresh_token = request.data.get("refresh_token")
 
         if not refresh_token:
-
             return Response({"error": "Refresh token is required!"}, status=400)
 
         try:
-
             payload = jwt.decode(
                 refresh_token, settings.SECRET_KEY, algorithms=["HS256"]
             )
 
             if payload.get("type") != "refresh":
-
                 return Response({"error": "Invalid refresh token"}, status=400)
 
             user_id = payload.get("user_id")
@@ -140,9 +135,9 @@ class RefreshJWT(APIView):
 
             refresh_payload = token_payload.copy()
             refresh_payload["type"] = "refresh"
-            refresh_payload["exp"] = datetime.now(timezone.utc) + settings.SIMPLE_JWT.get(
-                "REFRESH_TOKEN_LIFETIME", timedelta(minutes=1)
-            )
+            refresh_payload["exp"] = datetime.now(
+                timezone.utc
+            ) + settings.SIMPLE_JWT.get("REFRESH_TOKEN_LIFETIME", timedelta(minutes=1))
 
             access_token = jwt.encode(
                 access_payload, settings.SECRET_KEY, algorithm="HS256"

@@ -85,9 +85,9 @@ DATABASES = {
         "ENGINE": "django.db.backends.postgresql_psycopg2",
         "NAME": "dbexample",
         "USER": "postgres",
-        "PASSWORD": "1111",
-        "HOST": "localhost",
-        "PORT": "5433",
+        "PASSWORD": "postgres",
+        "HOST": "db",
+        "PORT": "5432",
     }
 }
 
